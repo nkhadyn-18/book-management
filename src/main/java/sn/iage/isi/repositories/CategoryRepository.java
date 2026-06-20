@@ -80,9 +80,10 @@ public class CategoryRepository {
     }
 
     public int countCategories() {
-        return em
-                .createQuery("SELECT COUNT(c.id) FROM Category c", Integer.class)
+        Long count = em
+                .createQuery("SELECT COUNT(c.id) FROM Category c", Long.class)
                 .getSingleResult();
+        return count.intValue();
     }
 
     public List<Category> searchActiveCategories() {
